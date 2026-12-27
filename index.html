@@ -1,1 +1,205 @@
-helklo
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Forma — Colorful home goods</title>
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="checkout.css" />
+    <script src="shop.js" defer></script>
+    <script src="checkout.js" defer></script>
+  </head>
+  <body id="top">
+    <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+      <symbol id="search" viewBox="0 0 24 24">
+        <circle cx="10.5" cy="10.5" r="7.6" />
+        <path d="m16 16 5.5 5.5" />
+      </symbol>
+      <symbol id="heart" viewBox="0 0 24 24">
+        <path d="M12 21 3.8 13C-2 6.5 6.1-.8 12 5.9 17.9-.8 26 6.5 20.2 13Z" />
+      </symbol>
+      <symbol id="bag" viewBox="0 0 24 24">
+        <path d="M4.2 7.5h15.6l1.1 12A2 2 0 0 1 19 21.6H5a2 2 0 0 1-1.9-2.1Z" />
+        <path d="M8.4 9V6a3.6 3.6 0 0 1 7.2 0v3" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7" /></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16" /></symbol>
+      <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16" /></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5" /></symbol>
+      <symbol id="star" viewBox="0 0 24 24">
+        <path d="m12 2 3.1 6.4 7.1 1-5.1 5 1.2 7-6.3-3.3-6.3 3.3 1.2-7-5.1-5 7.1-1Z" />
+      </symbol>
+      <symbol id="sort" viewBox="0 0 24 24"><path d="M7 20V4L3 8m4-4 4 4m6-4v16l4-4m-4 4-4-4" /></symbol>
+      <symbol id="menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20" /></symbol>
+    </svg>
+    <div id="store">
+      <header>
+        <button class="icon mobile" aria-label="Open menu" data-action="menu">
+          <svg><use href="#menu" /></svg>
+        </button>
+        <a href="#top" class="logo" data-action="home"><img src="assets/mark.svg" alt="" />Forma</a>
+        <nav aria-label="Main">
+          <button data-collection="Shop" class="active">Shop</button>
+          <button data-collection="New arrivals">New arrivals</button>
+          <button data-collection="Best sellers">Best sellers</button>
+          <button data-action="about">About</button>
+        </nav>
+        <div class="actions">
+          <button class="icon" data-action="search" aria-label="Search products">
+            <svg><use href="#search" /></svg>
+          </button>
+          <button class="icon" data-action="saved" aria-label="Wishlist">
+            <svg><use href="#heart" /></svg>
+          </button>
+          <button class="primary" data-action="cart">
+            <svg><use href="#bag" /></svg><span>Cart</span><b id="count">0</b>
+          </button>
+        </div>
+      </header>
+      <main>
+        <section class="hero">
+          <div class="scene">
+            <img
+              src="assets/home.webp"
+              alt="Orange lamp, lemon mug and blue vase with yellow flowers"
+              fetchpriority="high"
+            />
+            <button
+              style="left: 57%; top: 36%"
+              data-product="0"
+              aria-label="View Dome Table Lamp"
+            ></button>
+            <button style="left: 69%; top: 67%" data-product="1" aria-label="View Loop Mug"></button>
+            <button style="left: 82%; top: 54%" data-product="3" aria-label="View Ripple Vase"></button>
+          </div>
+          <div class="intro">
+            <h1>
+              Everyday joy,<svg viewBox="0 0 56 52" aria-hidden="true">
+                <path d="M6 28Q11 14 12 4M20 33Q31 19 42 12M28 45Q40 42 52 43" /></svg
+              ><br />by design.
+            </h1>
+            <p>Colorful home goods for happier spaces.</p>
+            <button class="primary" data-collection="Shop">
+              Shop now <svg><use href="#arrow" /></svg>
+            </button>
+          </div>
+        </section>
+        <section id="shop" aria-label="Shop products">
+          <div class="toolbar">
+            <div class="filters" aria-label="Product categories"></div>
+            <label class="sort">
+              <svg><use href="#sort" /></svg><span>Sort by</span>
+              <select aria-label="Sort by">
+                <option value="default">Featured</option>
+                <option value="low">Price: low to high</option>
+                <option value="high">Price: high to low</option>
+                <option value="rating">Top rated</option>
+              </select>
+            </label>
+          </div>
+          <div id="selection"></div>
+          <div id="products"></div>
+        </section>
+      </main>
+      <footer>
+        <a href="#top" class="logo" data-action="home"><img src="assets/mark.svg" alt="" />Forma</a>
+        <button data-action="about">About Forma</button><a href="#top">Back to top ↑</a>
+      </footer>
+    </div>
+    <div id="checkout" hidden>
+      <header>
+        <a href="#top" class="logo"><img src="assets/mark.svg" alt="" />Forma</a>
+        <button id="back-to-cart">
+          <svg aria-hidden="true"><use href="#arrow" /></svg>Back to cart
+        </button>
+      </header>
+      <main>
+        <h1 tabindex="-1">
+          Checkout<svg viewBox="0 0 56 52" aria-hidden="true">
+            <path d="M6 28Q11 14 12 4M20 33Q31 19 42 12M28 45Q40 42 52 43" />
+          </svg>
+        </h1>
+        <form id="order" autocomplete="off">
+          <div class="details">
+            <section>
+              <div class="line">
+                <h2>Contact</h2>
+                <button type="button" id="sample">Use sample details</button>
+              </div>
+              <label
+                >Email address<input name="email" type="email" required placeholder="you@example.com"
+              /></label>
+            </section>
+            <section>
+              <h2>Shipping address</h2>
+              <div class="fields">
+                <label>First name<input name="firstName" required /></label>
+                <label>Last name<input name="lastName" required /></label>
+                <label class="wide"
+                  >Street address<input
+                    name="street"
+                    required
+                    placeholder="House number and street name"
+                /></label>
+                <label class="wide"
+                  >Apartment, suite, etc. <span>(optional)</span><input name="unit"
+                /></label>
+                <label>City<input name="city" required /></label>
+                <label>State / Province<input name="region" /></label>
+                <label>Postal code<input name="postal" required /></label>
+                <label>Country<input name="country" required /></label>
+              </div>
+            </section>
+            <section>
+              <h2 id="delivery-title">Delivery method</h2>
+              <div class="delivery" role="radiogroup" aria-labelledby="delivery-title">
+                <label
+                  ><input type="radio" name="delivery" value="0" checked />
+                  <span>Standard<small>5–7 business days</small></span
+                  ><strong>Free</strong>
+                </label>
+                <label
+                  ><input type="radio" name="delivery" value="12" />
+                  <span>Express<small>2–3 business days</small></span
+                  ><strong>$12.00</strong>
+                </label>
+              </div>
+            </section>
+          </div>
+          <aside aria-label="Order summary">
+            <div class="line">
+              <h2>Order summary</h2>
+              <button type="button" id="edit-cart">Edit cart</button>
+            </div>
+            <div id="items"></div>
+            <div class="costs" aria-live="polite">
+              <div class="line">Subtotal<span id="subtotal"></span></div>
+              <div class="line">Shipping<span id="shipping"></span></div>
+              <div class="line total">
+                Total<span><small>USD</small> <b id="total"></b></span>
+              </div>
+            </div>
+            <button class="primary" type="submit">
+              Place demo order <svg aria-hidden="true"><use href="#arrow" /></svg>
+            </button>
+            <p>Demo only. Use sample details. No payment will be taken or items shipped.</p>
+          </aside>
+        </form>
+        <section id="outcome" hidden>
+          <div class="stamp">
+            <svg aria-hidden="true"><use href="#bag" /></svg>
+          </div>
+          <h2></h2>
+          <p></p>
+          <a class="primary" href="#shop"
+            >Continue shopping <svg aria-hidden="true"><use href="#arrow" /></svg
+          ></a>
+        </section>
+      </main>
+    </div>
+    <dialog aria-labelledby="title"></dialog>
+    <div role="status" id="notice"></div>
+  </body>
+</html>
